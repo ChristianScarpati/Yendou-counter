@@ -48,9 +48,7 @@ describe('useCounter hook', () => {
 
     expect(() => {
       renderHook(() => useCounter());
-    }).toThrow(
-      '[useCounter] must be used inside a <CounterProvider>.',
-    );
+    }).toThrow('[useCounter] must be used inside a <CounterProvider>.');
 
     console.error = consoleError;
   });
