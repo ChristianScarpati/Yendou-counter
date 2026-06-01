@@ -42,7 +42,7 @@ export function App() {
           <Text
             fontSize="xs"
             fontWeight={600}
-            color="#74C898"
+            color={'brand.300'}
             letterSpacing="0.18em"
             textTransform="uppercase"
             fontFamily="'Inter', sans-serif"
@@ -97,9 +97,7 @@ export function App() {
         </Text>
       </Flex>
 
-      <Toaster toaster={toaster}>
-        {(toast: ToastOptions) => toast.title}
-      </Toaster>
+      <Toaster toaster={toaster}>{(toast: ToastOptions) => toast.title}</Toaster>
     </Box>
   );
 }

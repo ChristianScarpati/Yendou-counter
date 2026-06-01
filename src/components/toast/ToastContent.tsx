@@ -26,7 +26,7 @@ export function ToastContent({ count }: ToastContentProps) {
           as={CheckCircle}
           width="24px"
           height="24px"
-          color="#74C898"
+          color={'brand.300'}
           flexShrink={0}
           aria-hidden="true"
         />

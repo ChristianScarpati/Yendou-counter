@@ -1,4 +1,4 @@
-import { Box, Button, Text, VStack } from '@chakra-ui/react';
+import { Box, Button, Text, VStack, VisuallyHidden } from '@chakra-ui/react';
 import { useCounter } from '../hooks/useCounter';
 import { toaster } from '../lib/toaster';
 import { ToastContent } from './toast/ToastContent';
@@ -39,12 +39,10 @@ export function Counter() {
           Current count
         </Text>
 
-        <Box
-          aria-live="polite"
-          aria-atomic="true"
-          aria-label={`Current counter value: ${count}`}
-        >
+        <Box aria-live="polite" aria-atomic="true">
+          <VisuallyHidden>Current count: {count}</VisuallyHidden>
           <Text
+            aria-hidden="true"
             fontSize={{ base: '80px', md: '120px' }}
             fontWeight={700}
             lineHeight={1}
@@ -53,7 +51,8 @@ export function Counter() {
             color="white"
             transition="opacity 0.15s ease"
             css={{
-              background: 'linear-gradient(135deg, #ffffff 30%, rgba(116,200,152,0.7) 100%)',
+              background:
+                'linear-gradient(135deg, #ffffff 30%, rgba(116,200,152,0.7) 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',
