@@ -4,25 +4,9 @@ import type { ToastOptions } from '@ark-ui/react/toast';
 import { Counter } from './components/Counter';
 import { toaster } from './lib/toaster';
 
-/**
- * App layout.
- *
- * The radial glow behind the counter echoes the toast's green accent,
- * creating visual cohesion between the page state and the notification.
- *
- * Background: deep near-black (#0E0F14) — premium feel without harsh
- * pure black. Two decorative glows add depth via layering.
- *
- * Toaster pattern (Chakra v3 / zag-js):
- * – <Toaster> renders into a portal and requires a `children` render prop
- *   that receives the ToastOptions and returns the rendered toast node.
- * – Because we pass our custom UI as `title` (a ReactNode), the render
- *   prop simply returns `toast.title` and the full custom UI is displayed.
- */
 export function App() {
   return (
     <Box minH="100vh" bg="#0E0F14" position="relative" overflow="hidden">
-      {/* Ambient green glow — decorative only */}
       <Box
         position="absolute"
         top="50%"
@@ -45,7 +29,6 @@ export function App() {
         aria-hidden="true"
       />
 
-      {/* Main content */}
       <Flex
         direction="column"
         align="center"
@@ -55,7 +38,6 @@ export function App() {
         paddingY={16}
         gap={6}
       >
-        {/* Header */}
         <VStack gap={2} textAlign="center" mb={4}>
           <Text
             fontSize="xs"
@@ -91,7 +73,6 @@ export function App() {
           </Text>
         </VStack>
 
-        {/* Glassmorphism card */}
         <Box
           background="rgba(255,255,255,0.03)"
           border="1px solid rgba(255,255,255,0.06)"
@@ -106,7 +87,6 @@ export function App() {
           <Counter />
         </Box>
 
-        {/* Footer */}
         <Text
           fontSize="xs"
           color="rgba(255,255,255,0.15)"
@@ -117,11 +97,6 @@ export function App() {
         </Text>
       </Flex>
 
-      {/*
-       * Toaster portal — renders all active toasts.
-       * The children render prop receives the current toast's Options object.
-       * We stored our custom UI in `title` as a ReactNode so we just return it.
-       */}
       <Toaster toaster={toaster}>
         {(toast: ToastOptions) => toast.title}
       </Toaster>

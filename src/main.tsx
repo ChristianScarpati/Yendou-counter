@@ -14,10 +14,6 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    {/*
-     * ChakraProvider in v3 takes a `value` prop with the system config
-     * (created via createSystem) instead of a `theme` prop.
-     */}
     <ChakraProvider value={system}>
       <CounterProvider>
         <App />

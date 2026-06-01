@@ -1,11 +1,6 @@
 import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
 
-/**
- * Custom Chakra UI v3 system/theme.
- *
- * In Chakra v3, theming is done via `createSystem` + `defineConfig`.
- * We register the Inter font and brand green token here.
- */
+
 const customConfig = defineConfig({
   globalCss: {
     body: {

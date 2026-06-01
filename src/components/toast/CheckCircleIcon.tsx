@@ -1,8 +1,3 @@
-/**
- * Inline SVG check-circle icon matching the Figma spec.
- * Using an inline SVG component avoids external icon library dependencies
- * and ensures tree-shaking — only this icon is bundled.
- */
 export function CheckCircle(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg

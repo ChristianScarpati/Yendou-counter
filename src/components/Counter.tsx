@@ -5,40 +5,16 @@ import { ToastContent } from './toast/ToastContent';
 
 const TOAST_ID = 'counter-increment-toast';
 
-/**
- * Counter – the main user-facing component.
- *
- * UX decisions:
- * – Count is displayed large (80–120px) and uses `tabular-nums` to prevent
- *   layout shift as digits widen (e.g. 9 → 10).
- * – aria-live="polite" on the count container announces updates to screen
- *   readers without interrupting ongoing speech.
- * – Toast deduplication: if the TOAST_ID toast is already visible (rapid
- *   clicks), we update it rather than spawning a new one — preventing a
- *   vertical stack of identical toasts.
- * – Stale state avoidance: we compute `newCount = count + 1` locally to
- *   pass the fresh value to the toast. The context value hasn't re-rendered
- *   yet at the point handleIncrement fires.
- *
- * Toast API (Chakra v3 / zag-js):
- * – `title` accepts ReactNode, used to pass our fully custom ToastContent.
- * – `description` is left blank because ToastContent is self-contained.
- */
 export function Counter() {
   const { count, increment } = useCounter();
 
   function handleIncrement() {
     increment();
 
-    // Compute the post-increment value locally.
-    // At this point `count` still holds the pre-increment value
-    // (React batches the state update). `count + 1` is the only
-    // safe way to show the correct fresh value in the toast.
     const newCount = count + 1;
 
     const toastOptions = {
       duration: 3000,
-      // Pass the entire custom UI as `title` — zag-js Options<T=ReactNode>
       title: <ToastContent count={newCount} />,
     };
 
@@ -51,7 +27,6 @@ export function Counter() {
 
   return (
     <VStack gap={8} align="center">
-      {/* Label + count display */}
       <VStack gap={2} align="center">
         <Text
           fontSize="sm"
@@ -64,7 +39,6 @@ export function Counter() {
           Current count
         </Text>
 
-        {/* aria-live region — screen readers announce when count changes */}
         <Box
           aria-live="polite"
           aria-atomic="true"
@@ -93,7 +67,6 @@ export function Counter() {
         </Box>
       </VStack>
 
-      {/* Increment button */}
       <Button
         id="increment-button"
         onClick={handleIncrement}

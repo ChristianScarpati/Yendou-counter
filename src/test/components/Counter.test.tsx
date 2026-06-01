@@ -6,11 +6,6 @@ import { CounterProvider } from '../../context/CounterProvider';
 import { Counter } from '../../components/Counter';
 import { system } from '../../theme';
 
-/**
- * Test wrapper — provides Chakra v3 system and CounterProvider context.
- * Using the real system (not a mock) validates that component styles
- * don't throw at runtime and that Chakra props are valid.
- */
 function renderCounter() {
   return render(
     <ChakraProvider value={system}>

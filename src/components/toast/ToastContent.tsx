@@ -5,19 +5,6 @@ interface ToastContentProps {
   count: number;
 }
 
-/**
- * ToastContent – the custom Figma-spec toast UI.
- *
- * Renders in complete isolation from Chakra's default toast styles,
- * giving us full control over the dark background, radial green gradient,
- * inset border and typography that match the provided design spec.
- *
- * Design decisions:
- * – The inset box-shadow achieves the Figma border-image effect because
- *   CSS border-image breaks border-radius in most browsers.
- * – We read `count` as a prop snapshot — not from context — so the value
- *   shown is always the freshly incremented number, not a stale render.
- */
 export function ToastContent({ count }: ToastContentProps) {
   return (
     <Box
@@ -35,7 +22,6 @@ export function ToastContent({ count }: ToastContentProps) {
       aria-atomic="true"
     >
       <HStack gap="8px" align="center" width="100%">
-        {/* Green check-circle icon – Figma spec: 24x24, color #74C898 */}
         <Box
           as={CheckCircle}
           width="24px"

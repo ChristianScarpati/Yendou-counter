@@ -4,9 +4,6 @@ import { type ReactNode } from 'react';
 import { CounterProvider } from '../../context/CounterProvider';
 import { useCounter } from '../../hooks/useCounter';
 
-/**
- * Wrapper for renderHook — provides the CounterProvider context.
- */
 function wrapper({ children }: { children: ReactNode }) {
   return <CounterProvider>{children}</CounterProvider>;
 }
