@@ -25,10 +25,7 @@ export default defineConfig([
       // Disallow 'any' — enforced by TypeScript strict mode but explicit here
       '@typescript-eslint/no-explicit-any': 'error',
       // Ensure consistent React import style (not needed with new JSX transform, but kept for clarity)
-      '@typescript-eslint/consistent-type-imports': [
-        'warn',
-        { prefer: 'type-imports' },
-      ],
+      '@typescript-eslint/consistent-type-imports': ['warn', { prefer: 'type-imports' }],
     },
   },
 ]);
