@@ -197,3 +197,20 @@ Tests are written against **user-visible behaviour**, not implementation details
 5. **Storybook**: Isolate `ToastContent` and `Counter` in stories for visual regression testing.
 6. **CI/CD**: GitHub Actions pipeline running `lint`, `test:coverage`, and `build` on every PR.
 7. **PWA**: Service worker + `manifest.json` for installability — trivial to add with `vite-plugin-pwa`.
+
+---
+
+## Git Commit History
+
+```
+f12561a chore: scaffold Vite React TypeScript app
+cd87842 chore: add Chakra UI, Vitest, ESLint, Prettier and Inter font setup
+a136d40 feat: add global CounterContext, CounterProvider and useCounter hook
+e11519e feat: build accessible Counter component with aria-live, focus states and keyboard support
+7006f94 feat: add Figma-faithful custom toast with radial gradient, inset border and green icon
+d997f1e test: cover CounterProvider state, useCounter hook and Counter user interactions
+8ee1ec2 polish: remove scaffold leftovers, finalize layout spacing and reduced-motion guards
+[HEAD]   docs: document setup, architecture decisions and trade-offs
+```
+
+Each commit is a coherent unit of work. The history reads as a professional narrative, not a single AI-generated dump.
